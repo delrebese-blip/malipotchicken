@@ -335,6 +335,11 @@ footer ul a:hover{color:var(--gold-lt)}
 .of-del .of-f{margin-bottom:12px}
 .of-req::after{content:" *";color:#b3261e}
 .of-welcome{display:none;align-items:center;justify-content:space-between;gap:10px;background:rgba(212,160,23,.14);border:1px solid rgba(212,160,23,.45);border-radius:12px;padding:9px 12px;font-size:.84rem;margin:0 0 12px}.of-welcome.show{display:flex}.of-welcome button{background:none;border:none;color:inherit;text-decoration:underline;font-weight:700;cursor:pointer;font-size:.8rem;min-height:36px;white-space:nowrap}.of-remember{display:flex;align-items:center;gap:8px;font-size:.82rem;margin:4px 0 12px;cursor:pointer}.of-remember input{width:18px;height:18px;flex-shrink:0}
+.ord-note{display:flex;gap:14px;align-items:flex-start;max-width:760px;margin:28px auto 0;padding:18px 22px;border:2px solid var(--gold);border-left-width:8px;background:rgba(212,160,23,.14);border-radius:14px;text-align:left}
+.ord-note-ico{font-size:1.6rem;line-height:1}
+.ord-note h3{font-size:1.05rem;margin:0 0 6px;color:var(--gold-text)}
+.ord-note p{margin:0 0 6px;font-size:.92rem;line-height:1.5}
+.ord-note .ord-note-late{margin:0;font-weight:700;font-size:.98rem}
 .of-hint{font-size:.8rem;line-height:1.45;margin:-4px 0 14px;padding:8px 12px;border-left:3px solid var(--gold);background:rgba(212,160,23,.1);border-radius:0 10px 10px 0}
 .hero-pill{display:inline-block;background:rgba(212,160,23,.95);color:var(--forest-dk);font-weight:800;font-size:.88rem;padding:9px 16px;border-radius:999px;margin:0 0 22px;box-shadow:0 8px 20px rgba(212,160,23,.4)}
 .product-feature{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,160,23,.35),var(--shadow-lg)}
@@ -595,6 +600,8 @@ footer::after{content:"";position:absolute;inset:0;pointer-events:none;backgroun
   .of-pick{background:linear-gradient(135deg,rgba(90,170,220,.38),rgba(20,70,110,.5));color:#fff;border-color:rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
   .of-pick .ph{color:#f3d66f}.of-pick .addr{color:#fff}.of-pick a{color:#f3d66f}.of-pick .pn{color:#cfe4f0}
   .of-hint{background:rgba(212,160,23,.16);color:#f4e7b9}
+  .ord-note{background:rgba(212,160,23,.2)}
+  .ord-note h3{color:#f4e7b9}
   .of-welcome{color:#f4e7b9}
   .of-msg{color:#ffb3a8}
   .omodal .rv-list{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
@@ -914,6 +921,14 @@ footer::after{content:"";position:absolute;inset:0;pointer-events:none;backgroun
         <p data-i18n="ord3_p">Order through our Google Form.</p>
       </div>
     </div>
+    <div class="ord-note reveal" role="note" aria-label="Important reminder">
+      <div class="ord-note-ico" aria-hidden="true">⚠️</div>
+      <div>
+        <h3 data-i18n="ord_note_h">Important Reminder</h3>
+        <p data-i18n="ord_note_hours">Pick-up and delivery: 3:00 AM to 6:00 AM. Orders accepted: 1:00 PM to 11:00 PM.</p>
+        <p class="ord-note-late" data-i18n="ord_note_late">If your delivery will be late, we will contact you as soon as possible to let you know.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1035,9 +1050,9 @@ footer::after{content:"";position:absolute;inset:0;pointer-events:none;backgroun
 
       <div class="of-grid">
         <label class="of-f"><span id="of_date_lbl" data-i18n="of_date_pick">Pick-up date</span><input type="date" id="of_date" name="date" required></label>
-        <label class="of-f"><span id="of_time_lbl" data-i18n="of_time_pick">Preferred pick-up time (optional)</span><select id="of_time" name="time"><option value="" data-i18n="of_time_any">Select a time</option><option value="13:00">1:00 PM</option><option value="13:30">1:30 PM</option><option value="14:00">2:00 PM</option><option value="14:30">2:30 PM</option><option value="15:00">3:00 PM</option><option value="15:30">3:30 PM</option><option value="16:00">4:00 PM</option><option value="16:30">4:30 PM</option><option value="17:00">5:00 PM</option><option value="17:30">5:30 PM</option><option value="18:00">6:00 PM</option><option value="18:30">6:30 PM</option><option value="19:00">7:00 PM</option><option value="19:30">7:30 PM</option><option value="20:00">8:00 PM</option><option value="20:30">8:30 PM</option><option value="21:00">9:00 PM</option><option value="21:30">9:30 PM</option><option value="22:00">10:00 PM</option><option value="22:30">10:30 PM</option><option value="23:00">11:00 PM</option><option value="23:30">11:30 PM</option><option value="00:00">12:00 AM</option><option value="00:30">12:30 AM</option><option value="01:00">1:00 AM</option><option value="01:30">1:30 AM</option><option value="02:00">2:00 AM</option><option value="02:30">2:30 AM</option><option value="03:00">3:00 AM</option><option value="03:30">3:30 AM</option><option value="04:00">4:00 AM</option><option value="04:30">4:30 AM</option><option value="05:00">5:00 AM</option></select></label>
+        <label class="of-f"><span id="of_time_lbl" data-i18n="of_time_pick">Preferred pick-up time (optional)</span><select id="of_time" name="time"><option value="" data-i18n="of_time_any">Select a time</option><option value="03:00">3:00 AM</option><option value="03:30">3:30 AM</option><option value="04:00">4:00 AM</option><option value="04:30">4:30 AM</option><option value="05:00">5:00 AM</option><option value="05:30">5:30 AM</option><option value="06:00">6:00 AM</option></select></label>
       </div>
-      <p class="of-hint" id="of_time_hint" data-i18n="of_time_hint">Pick-up and delivery are only available from 1:00 PM to 5:00 AM. We always make your order a priority and will confirm by call or text.</p>
+      <p class="of-hint" id="of_time_hint" data-i18n="of_time_hint">Pick-up and delivery are only available from 3:00 AM to 6:00 AM. Orders are accepted only from 1:00 PM to 11:00 PM. We always make your order a priority and will confirm by call or text. If your delivery will be late, we will contact you as soon as possible to let you know.</p>
 
       <fieldset class="of-set">
         <legend class="of-legend" data-i18n="of_items">What do you need?</legend>
@@ -1294,7 +1309,7 @@ const FLAT_I18N = {
     p_isaw_name:"🍢 Isaw", p_isaw_sub:"Cleaned, ready to grill.",
     p_atay_name:"🥩 Gizzard & Liver", p_atay_sub:"Perfect for adobo, inasal.",
     p_wholesale_name:"📦 Wholesale", p_wholesale_sub:"Bulk orders, best pricing.",
-    ord_eyebrow:"Fresh Chicken. Easy Ordering.", ord_h2:"Pickup or Delivery",
+    ord_note_h:"Important Reminder", ord_note_hours:"Pick-up and delivery: 3:00 AM to 6:00 AM. Orders accepted: 1:00 PM to 11:00 PM.", ord_note_late:"If your delivery will be late, we will contact you as soon as possible to let you know.", ord_eyebrow:"Fresh Chicken. Easy Ordering.", ord_h2:"Pickup or Delivery",
     ord1_h:"Pickup or Delivery", ord1_p:"Fresh chicken & parts, your choice.",
     ord2_h:"Free Delivery", ord2_p:"Depending on your location.",
     ord3_h:"Easy Ordering", ord3_p:"Order online in about a minute.",
@@ -1327,7 +1342,7 @@ const FLAT_I18N = {
     of_ok_h:"Order received!", of_ok_p:"Thank you! We'll contact you shortly to confirm your order.",
     of_ok_ref:"Reference", of_ok_new:"Place another order",
     of_proof_h:"Upload your proof of payment", of_proof_btn:"📸 Choose screenshot", of_proof_tip:"Send a clear, full screenshot of your GCash receipt. The amount and the reference number must be visible.", of_proof_read:"Reading your screenshot…", of_proof_ok:"✅ Payment detected. Please check the details below.", of_proof_manual:"We couldn't read it clearly. Please retake a clearer screenshot, or type the amount and reference number below.", of_proof_notgcash:"This doesn't look like a GCash receipt. Please upload the receipt screen.", of_proof_amt:"Amount paid (₱)", of_proof_ref:"Reference no.", of_err_proof:"Please upload your GCash payment screenshot, or choose Cash.", of_err_proof_d:"Please enter the amount paid and the reference number (10–16 digits) from your receipt.", of_paid_ok:"Payment received", of_paid_wait:"Proof received — we\'re verifying your payment", of_ref_lbl:"Ref", of_gcash_h:"Scan to pay with GCash", of_gcash_tip:"Tip: screenshot this QR, then open GCash → Scan QR → Upload from gallery. Send us your payment screenshot after.", of_gcash_wait:"Loading GCash QR…", of_gcash_none:"GCash QR isn't available right now. We'll send our GCash details when we confirm your order.",
-    of_time_any:"Select a time", of_err_time:"Please choose a time between 1:00 PM and 5:00 AM.", of_time_hint:"Pick-up and delivery are only available from 1:00 PM to 5:00 AM. We always make your order a priority and will confirm by call or text.", of_welcome:"Welcome back, {n}! We filled in your details.", of_notyou:"Not you? Clear"
+    of_time_any:"Select a time", of_err_hours:"Orders are accepted only from 1:00 PM to 11:00 PM. Please try again during those hours.", of_err_time:"Please choose a pick-up/delivery time between 3:00 AM and 6:00 AM.", of_time_hint:"Pick-up and delivery are only available from 3:00 AM to 6:00 AM. Orders are accepted only from 1:00 PM to 11:00 PM. We always make your order a priority and will confirm by call or text. If your delivery will be late, we will contact you as soon as possible to let you know.", of_welcome:"Welcome back, {n}! We filled in your details.", of_notyou:"Not you? Clear"
   },
   tl: {
     nav_home:"Tahanan", reel_eyebrow:"Tingnan ang Sariwa", reel_h2:"Sariwang Manok, Diretso sa Iyo", reel_1a:"SARIWA · ARAW-ARAW", reel_1b:"Sariwa. Hindi frozen.", reel_2a:"MALINIS", reel_2b:"Malinis na paghawak, mula bukid hanggang mesa.", reel_3a:"PINAKAMURANG PRESYO", reel_3b:"Retail at wholesale sa bawat order.", reel_4a:"MAG-ORDER NA", reel_4b:"Pickup o delivery.", nav_products:"Produkto", nav_business:"Negosyo", nav_contact:"Kontak",
@@ -1345,7 +1360,7 @@ const FLAT_I18N = {
     p_isaw_name:"🍢 Isaw", p_isaw_sub:"Nilinis, handa nang ihawin.",
     p_atay_name:"🥩 Atay at Balunbalunan", p_atay_sub:"Perpekto sa adobo, inasal.",
     p_wholesale_name:"📦 Wholesale", p_wholesale_sub:"Bulk orders, pinakamurang presyo.",
-    ord_eyebrow:"Sariwang Manok. Madaling Mag-order.", ord_h2:"Pickup o Delivery",
+    ord_note_h:"Mahalagang Paalala", ord_note_hours:"Pick-up at delivery: 3:00 AM hanggang 6:00 AM. Tumatanggap ng order: 1:00 PM hanggang 11:00 PM.", ord_note_late:"Kung made-delay ang delivery mo, kokontakin ka namin sa lalong madaling panahon para ipaalam sa iyo.", ord_eyebrow:"Sariwang Manok. Madaling Mag-order.", ord_h2:"Pickup o Delivery",
     ord1_h:"Pickup o Delivery", ord1_p:"Sariwang manok at parte, pili mo.",
     ord2_h:"Libreng Delivery", ord2_p:"Depende sa iyong lokasyon.",
     ord3_h:"Madaling Mag-order", ord3_p:"Mag-order online sa loob lang ng isang minuto.",
@@ -1378,7 +1393,7 @@ const FLAT_I18N = {
     of_ok_h:"Natanggap na ang order!", of_ok_p:"Salamat! Tatawagan o ite-text ka namin para kumpirmahin ang order mo.",
     of_ok_ref:"Reference", of_ok_new:"Mag-order ulit",
     of_proof_h:"I-upload ang proof of payment", of_proof_btn:"📸 Pumili ng screenshot", of_proof_tip:"Magpadala ng malinaw at buong screenshot ng GCash receipt. Dapat kita ang amount at reference number.", of_proof_read:"Binabasa ang screenshot…", of_proof_ok:"✅ Nakita ang bayad. Pakitingnan ang detalye sa ibaba.", of_proof_manual:"Hindi namin nabasa nang malinaw. Kumuha ng mas malinaw na screenshot, o i-type ang amount at reference number sa ibaba.", of_proof_notgcash:"Mukhang hindi ito GCash receipt. I-upload ang receipt screen.", of_proof_amt:"Halagang binayaran (₱)", of_proof_ref:"Reference no.", of_err_proof:"I-upload ang screenshot ng GCash payment, o piliin ang Cash.", of_err_proof_d:"Ilagay ang halagang binayaran at reference number (10–16 digits) mula sa receipt.", of_paid_ok:"Natanggap ang bayad", of_paid_wait:"Natanggap ang proof — sinusuri namin ang bayad mo", of_ref_lbl:"Ref", of_gcash_h:"I-scan para magbayad sa GCash", of_gcash_tip:"Tip: i-screenshot ang QR na ito, buksan ang GCash → Scan QR → Upload from gallery. Ipadala sa amin ang screenshot ng bayad pagkatapos.", of_gcash_wait:"Kinukuha ang GCash QR…", of_gcash_none:"Wala pang GCash QR ngayon. Ipapadala namin ang GCash details kapag kinumpirma ang order mo.",
-    of_time_any:"Pumili ng oras", of_err_time:"Pumili ng oras sa pagitan ng 1:00 PM at 5:00 AM.", of_time_hint:"Ang pick-up at delivery ay mula 1:00 PM hanggang 5:00 AM lamang. Laging prayoridad namin ang order mo at kokumpirmahin namin sa tawag o text.", of_welcome:"Welcome back, {n}! Napunan na namin ang detalye mo.", of_notyou:"Hindi ikaw? I-clear"
+    of_time_any:"Pumili ng oras", of_err_hours:"Tumatanggap lang kami ng order mula 1:00 PM hanggang 11:00 PM. Subukan muli sa oras na iyon.", of_err_time:"Pumili ng oras ng pick-up/delivery sa pagitan ng 3:00 AM at 6:00 AM.", of_time_hint:"Ang pick-up at delivery ay mula 3:00 AM hanggang 6:00 AM lamang. Tumatanggap lang kami ng order mula 1:00 PM hanggang 11:00 PM. Laging prayoridad namin ang order mo at kokumpirmahin namin sa tawag o text. Kung made-delay ang delivery mo, kokontakin ka namin sa lalong madaling panahon para ipaalam sa iyo.", of_welcome:"Welcome back, {n}! Napunan na namin ang detalye mo.", of_notyou:"Hindi ikaw? I-clear"
   }
 };
 
@@ -1591,8 +1606,9 @@ const PICKUP_ADDRESS = 'Graceville, San Jose del Monte, Bulacan';
     const items = {}; let any = 0;
     FIELDS.forEach(f=>{ items[f] = qty(f); any += items[f]; });
     if(!any){ msg(t.of_err_items); document.getElementById('of_wc').focus(); return; }
+    try{ const hm=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Manila',hour:'2-digit',minute:'2-digit',hour12:false}); if(hm<'13:00' || hm>'23:00'){ msg(t.of_err_hours); return; } }catch(e){}
     const tv = val('of_time');
-    if(tv && !(tv >= '13:00' || tv <= '05:00')){ msg(t.of_err_time); document.getElementById('of_time').focus(); return; }
+    if(tv && !(tv >= '03:00' && tv <= '06:00')){ msg(t.of_err_time); document.getElementById('of_time').focus(); return; }
     let address = '';
     if(type==='delivery'){
       const street=val('of_street'), brgy=val('of_brgy').replace(/^(brgy\.?|barangay)\s+/i,''), city=val('of_city'), land=val('of_land');
@@ -1757,8 +1773,8 @@ const PICKUP_ADDRESS = 'Graceville, San Jose del Monte, Bulacan';
     en:'Prices can change daily, so we confirm the current price when you order. Send your order and we\'ll quote you by call or text, or reach us directly:',
     tl:'Nagbabago ang presyo araw-araw, kaya kinukumpirma namin ang kasalukuyang presyo kapag nag-order ka. Ipadala ang order at ibibigay namin ang presyo sa tawag o text, o kontakin kami:',act:['order','call','fb']},
    {id:'time',chip:{en:'Pick-up & delivery hours',tl:'Oras ng pick-up at delivery'},k:['what time','hours','open','opening','schedule','pickup time','pick-up time','pick up time','oras','bukas','anong oras','late','close','closing','when'],
-    en:'Pick-up and delivery are available from <b>1:00 PM to 5:00 AM</b>, in 30-minute slots. We always make your order a priority and will confirm by call or text.',
-    tl:'Ang pick-up at delivery ay mula <b>1:00 PM hanggang 5:00 AM</b>, 30 minutos ang pagitan. Laging prayoridad namin ang order mo at kokumpirmahin namin sa tawag o text.',act:['order']},
+    en:'Pick-up and delivery are available from <b>3:00 AM to 6:00 AM</b>, in 30-minute slots. Orders are accepted only from <b>1:00 PM to 11:00 PM</b>. We always make your order a priority and will confirm by call or text. If your delivery will be late, we will contact you as soon as possible to let you know.',
+    tl:'Ang pick-up at delivery ay mula <b>3:00 AM hanggang 6:00 AM</b>, 30 minutos ang pagitan. Tumatanggap lang kami ng order mula <b>1:00 PM hanggang 11:00 PM</b>. Laging prayoridad namin ang order mo at kokumpirmahin namin sa tawag o text. Kung made-delay ang delivery mo, kokontakin ka namin sa lalong madaling panahon para ipaalam sa iyo.',act:['order']},
    {id:'delivery',chip:{en:'Delivery',tl:'Delivery'},k:['deliver','delivery','hatid','ihatid','shipping','free delivery','libre','pickup','pick-up','pick up','kuha'],
     en:'Choose <b>Pickup</b> or <b>Delivery</b> when you order. Delivery may be free depending on your location. Both are available 1:00 PM–5:00 AM. Add your address in the order form and we\'ll confirm.',
     tl:'Piliin ang <b>Pickup</b> o <b>Delivery</b> sa pag-order. Maaaring libre ang delivery depende sa lokasyon mo. Parehong available mula 1:00 PM–5:00 AM. Ilagay ang address sa order form at kokumpirmahin namin.',act:['order']},
