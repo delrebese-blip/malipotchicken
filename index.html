@@ -368,7 +368,12 @@ footer ul a:hover{color:var(--gold-lt)}
 .mc-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .mc-acts a,.mc-acts button,.mc-chip{font-family:inherit;font-size:.78rem;font-weight:700;border-radius:999px;cursor:pointer;text-decoration:none;min-height:34px;display:inline-flex;align-items:center;padding:0 12px}
 .mc-acts a,.mc-acts button{background:var(--forest);color:#fff;border:none}
-.mc-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 0;background:#f7f5ee}
+.mc-qrow{padding:8px 12px 0;background:#f7f5ee}
+.mc-q{font-family:inherit;font-size:.78rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;border:1px dashed var(--gold);background:transparent;color:var(--forest);cursor:pointer}
+.mc-q:hover{background:rgba(212,160,23,.15)}
+.mc-qa{transition:transform .2s;font-size:.7rem}.mc-q[aria-expanded="true"] .mc-qa{transform:rotate(180deg)}
+.mc-chips{display:none;flex-wrap:wrap;gap:6px;padding:8px 12px 0;background:#f7f5ee}
+.mc-chips.open{display:flex}
 .mc-chip{background:#fff;color:var(--forest);border:1px solid var(--gold)}
 .mc-chip:hover{background:var(--gold);color:var(--forest-dk)}
 .mc-form{display:flex;gap:8px;padding:10px 12px;background:#f7f5ee;border-top:1px solid #e8e4d6}
@@ -619,10 +624,11 @@ footer::after{content:"";position:absolute;inset:0;pointer-events:none;backgroun
   footer::after{background:radial-gradient(60% 80% at 15% 0,rgba(120,190,235,.18),transparent 70%)}
   footer p.desc,footer ul a,.footer-bottom{color:#bcd6e6}
   .mc-panel{background:rgba(8,36,62,.94);color:#eaf6fc;border-color:rgba(255,255,255,.2)}
-  .mc-body,.mc-chips,.mc-form{background:rgba(6,26,44,.85);border-color:rgba(255,255,255,.15)}
+  .mc-body,.mc-chips,.mc-qrow,.mc-form{background:rgba(6,26,44,.85);border-color:rgba(255,255,255,.15)}
   .mc-bot{background:rgba(255,255,255,.13);color:#eaf6fc;border-color:rgba(255,255,255,.2)}
   .mc-form input{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.28)}
   .mc-form input::placeholder{color:#8fb1c6}
+  .mc-q{color:#eaf6fc}
   .mc-chip{background:rgba(255,255,255,.1);color:#eaf6fc;border-color:var(--gold)}
   .mc-chip:hover{background:var(--gold);color:#0a3d57}
 }
@@ -1739,6 +1745,7 @@ const PICKUP_ADDRESS = 'Graceville, San Jose del Monte, Bulacan';
 <section class="mc-panel" id="mcPanel" role="dialog" aria-label="Malipot assistant">
   <div class="mc-head"><div class="mc-av">🐔</div><div><strong id="mcTitle">Malipot Assistant</strong><small id="mcSub">Quick answers, anytime</small></div><button type="button" class="mc-x" id="mcClose" aria-label="Close">&times;</button></div>
   <div class="mc-body" id="mcBody" aria-live="polite"></div>
+  <div class="mc-qrow"><button type="button" class="mc-q" id="mcQ" aria-expanded="false" aria-controls="mcChips"><span aria-hidden="true">💡</span><span id="mcQLbl">Possible questions</span><span class="mc-qa" aria-hidden="true">▾</span></button></div>
   <div class="mc-chips" id="mcChips"></div>
   <form class="mc-form" id="mcForm"><input type="text" id="mcInput" maxlength="200" autocomplete="off" aria-label="Your question"><button type="submit" id="mcSend">Send</button></form>
 </section>
@@ -1749,14 +1756,17 @@ const PICKUP_ADDRESS = 'Graceville, San Jose del Monte, Bulacan';
   var fab=document.getElementById('mcFab'), panel=document.getElementById('mcPanel'), body=document.getElementById('mcBody'),
       chips=document.getElementById('mcChips'), form=document.getElementById('mcForm'), input=document.getElementById('mcInput');
   var started=false;
+  var qbtn=document.getElementById('mcQ');
+  function setQ(o){ chips.classList.toggle('open',o); qbtn.setAttribute('aria-expanded',o?'true':'false'); }
+  qbtn.addEventListener('click',function(){ setQ(!chips.classList.contains('open')); });
   function L(){ try{ return currentLang==='tl' ? 'tl' : 'en'; }catch(e){ return 'en'; } }
   var UI={
     en:{fab:'Ask Malipot',title:'Malipot Assistant',sub:'Quick answers, anytime',ph:'Ask about products, delivery, payment…',send:'Send',
-        hello:'Hi! 👋 I\'m the Malipot assistant. Ask me about our chicken, ordering, pick-up and delivery, payment, or wholesale.',
+        q:'Possible questions',hello:'Hi! 👋 I\'m the Malipot assistant. Ask me about our chicken, ordering, pick-up and delivery, payment, or wholesale.',
         fallback:'I\'m not sure about that one, but we can answer it for you directly. Tap below to message us on Facebook Messenger and we\'ll reply as soon as we can.',
         a_order:'Order now',a_map:'Get directions',a_call:'Call us',a_fb:'Message on Messenger',a_mail:'Email us'},
     tl:{fab:'Magtanong',title:'Malipot Assistant',sub:'Mabilis na sagot, anumang oras',ph:'Magtanong tungkol sa produkto, delivery, bayad…',send:'Ipadala',
-        hello:'Hi! 👋 Ako ang Malipot assistant. Tanungin mo ako tungkol sa manok, pag-order, pick-up at delivery, bayad, o wholesale.',
+        q:'Mga posibleng tanong',hello:'Hi! 👋 Ako ang Malipot assistant. Tanungin mo ako tungkol sa manok, pag-order, pick-up at delivery, bayad, o wholesale.',
         fallback:'Hindi ako sigurado diyan, pero masasagot namin ito nang direkta. Pindutin sa ibaba para mag-message sa amin sa Facebook Messenger at sasagot kami sa lalong madaling panahon.',
         a_order:'Mag-order na',a_map:'Direksyon',a_call:'Tawagan kami',a_fb:'Mag-message sa Messenger',a_mail:'Mag-email'}
   };
@@ -1847,14 +1857,14 @@ const PICKUP_ADDRESS = 'Graceville, San Jose del Monte, Bulacan';
     KB.forEach(function(it){
       if(!it.chip) return;
       var b=document.createElement('button'); b.type='button'; b.className='mc-chip'; b.textContent=it.chip[lang];
-      b.addEventListener('click',function(){ addMsg(it.chip[lang],'mc-me',true); reply(it); });
+      b.addEventListener('click',function(){ setQ(false); addMsg(it.chip[lang],'mc-me',true); reply(it); });
       chips.appendChild(b);
     });
   }
   function refreshUI(){
     var u=UI[L()];
     document.getElementById('mcFabLbl').textContent=u.fab; document.getElementById('mcTitle').textContent=u.title;
-    document.getElementById('mcSub').textContent=u.sub; input.placeholder=u.ph; document.getElementById('mcSend').textContent=u.send;
+    document.getElementById('mcSub').textContent=u.sub; document.getElementById('mcQLbl').textContent=u.q; input.placeholder=u.ph; document.getElementById('mcSend').textContent=u.send;
     renderChips();
   }
   function openP(){
