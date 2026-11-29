@@ -31,7 +31,7 @@
   "areaServed":"San Jose del Monte, Bulacan",
   "address":{"@type":"PostalAddress","addressLocality":"San Jose del Monte","addressRegion":"Bulacan","addressCountry":"PH","streetAddress":"Graceville"},
   "hasMap":"https://maps.app.goo.gl/7q7G3DaqRGsiijs87",
-  "sameAs":["https://www.facebook.com/profile.php?id=61579593812365"],
+  "sameAs":["https://www.facebook.com/del.rebese"],
   "paymentAccepted":"Cash, GCash",
   "knowsLanguage":["en","fil"],
   "hasOfferCatalog":{"@type":"OfferCatalog","name":"Product Catalog","itemListElement":[
@@ -963,7 +963,7 @@ footer::after{content:"";position:absolute;inset:0;pointer-events:none;backgroun
         </div>
         <div class="contact-row">
           <div class="contact-ico">💬</div>
-          <div><h4 data-i18n="c_msg_h">Messenger</h4><a href="https://www.facebook.com/profile.php?id=61579593812365" target="_blank" rel="noopener" data-i18n="c_msg_link">Message us on Facebook</a></div>
+          <div><h4 data-i18n="c_msg_h">Messenger</h4><a href="https://m.me/del.rebese" target="_blank" rel="noopener" data-i18n="c_msg_link">Message us on Facebook</a></div>
         </div>
         <div class="contact-row">
           <div class="contact-ico">🕒</div>
@@ -1093,7 +1093,7 @@ footer::after{content:"";position:absolute;inset:0;pointer-events:none;backgroun
         <a class="btn btn-gold btn-block" id="of_fb_sms" href="#">Send by text (SMS)</a>
         <a class="btn btn-forest btn-block" id="of_fb_mail" href="#">Send by email</a>
         <button type="button" class="btn btn-forest btn-block" id="of_fb_copy">Copy order (for Messenger)</button>
-        <a class="btn btn-forest btn-block" id="of_fb_fb" href="https://www.facebook.com/profile.php?id=61579593812365" target="_blank" rel="noopener">Open Messenger</a>
+        <a class="btn btn-forest btn-block" id="of_fb_fb" href="https://m.me/del.rebese" target="_blank" rel="noopener">Open Messenger</a>
       </div>
       <button type="button" class="btn btn-block" id="of_fb_back" style="margin-top:10px;background:none;border:1px solid var(--border)">Back to my order</button>
     </div>
@@ -1118,7 +1118,7 @@ footer::after{content:"";position:absolute;inset:0;pointer-events:none;backgroun
         </div>
         <p class="desc" data-i18n="footer_desc">Fresh. Clean. Quality. Retail and wholesale, delivered fresh daily.</p>
         <div class="social-row" style="margin-top:14px">
-          <a href="https://www.facebook.com/profile.php?id=61579593812365" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+          <a href="https://www.facebook.com/del.rebese" target="_blank" rel="noopener" aria-label="Facebook">f</a>
           <a href="tel:+639761941492" aria-label="Call">📞</a>
           <a href="mailto:malipotchicken@gmail.com" aria-label="Email">✉️</a>
         </div>
@@ -1489,8 +1489,8 @@ productGrid.addEventListener('click', (e)=>{
 
 
 /* ============ Order form → Malipot admin ============
-   Paste your Render service URL between the quotes, e.g. 'https://malipot-orders-api.onrender.com' */
-const API_BASE = 'PASTE_YOUR_RENDER_URL_HERE';
+   Paste your Cloudflare Worker URL between the quotes, e.g. 'https://malipot-orders.YOUR-NAME.workers.dev' */
+const API_BASE = 'PASTE_YOUR_WORKER_URL_HERE';
 /* Shown to customers who choose Pick-up. Put the exact street address + a landmark here. */
 const PICKUP_ADDRESS = 'Graceville, San Jose del Monte, Bulacan';
 
@@ -1745,7 +1745,7 @@ const PICKUP_ADDRESS = 'Graceville, San Jose del Monte, Bulacan';
 
 <script>
 (function(){
-  var PHONE='0976 194 1492', TEL='+639761941492', FB='https://www.facebook.com/profile.php?id=61579593812365', MAP='https://maps.app.goo.gl/7q7G3DaqRGsiijs87', MAIL='malipotchicken@gmail.com';
+  var PHONE='0976 194 1492', TEL='+639761941492', FB='https://m.me/del.rebese', MAP='https://maps.app.goo.gl/7q7G3DaqRGsiijs87', MAIL='malipotchicken@gmail.com';
   var fab=document.getElementById('mcFab'), panel=document.getElementById('mcPanel'), body=document.getElementById('mcBody'),
       chips=document.getElementById('mcChips'), form=document.getElementById('mcForm'), input=document.getElementById('mcInput');
   var started=false;
@@ -1753,12 +1753,12 @@ const PICKUP_ADDRESS = 'Graceville, San Jose del Monte, Bulacan';
   var UI={
     en:{fab:'Ask Malipot',title:'Malipot Assistant',sub:'Quick answers, anytime',ph:'Ask about products, delivery, payment…',send:'Send',
         hello:'Hi! 👋 I\'m the Malipot assistant. Ask me about our chicken, ordering, pick-up and delivery, payment, or wholesale.',
-        fallback:'I\'m not sure about that one. For the fastest answer, call or message us and we\'ll help right away.',
-        a_order:'Order now',a_map:'Get directions',a_call:'Call us',a_fb:'Message on Facebook',a_mail:'Email us'},
+        fallback:'I\'m not sure about that one, but we can answer it for you directly. Tap below to message us on Facebook Messenger and we\'ll reply as soon as we can.',
+        a_order:'Order now',a_map:'Get directions',a_call:'Call us',a_fb:'Message on Messenger',a_mail:'Email us'},
     tl:{fab:'Magtanong',title:'Malipot Assistant',sub:'Mabilis na sagot, anumang oras',ph:'Magtanong tungkol sa produkto, delivery, bayad…',send:'Ipadala',
         hello:'Hi! 👋 Ako ang Malipot assistant. Tanungin mo ako tungkol sa manok, pag-order, pick-up at delivery, bayad, o wholesale.',
-        fallback:'Hindi ako sigurado diyan. Para sa pinakamabilis na sagot, tumawag o mag-message sa amin.',
-        a_order:'Mag-order na',a_map:'Direksyon',a_call:'Tawagan kami',a_fb:'Mag-message sa Facebook',a_mail:'Mag-email'}
+        fallback:'Hindi ako sigurado diyan, pero masasagot namin ito nang direkta. Pindutin sa ibaba para mag-message sa amin sa Facebook Messenger at sasagot kami sa lalong madaling panahon.',
+        a_order:'Mag-order na',a_map:'Direksyon',a_call:'Tawagan kami',a_fb:'Mag-message sa Messenger',a_mail:'Mag-email'}
   };
   var KB=[
    {id:'greet',chip:null,k:['hello','hi ','hey','good morning','good afternoon','kumusta','kamusta','magandang'],
@@ -1833,7 +1833,7 @@ const PICKUP_ADDRESS = 'Graceville, San Jose del Monte, Bulacan';
     setTimeout(function(){
       var html, acts;
       if(item){ html=item[lang]; acts=item.act||[]; }
-      else { html=UI[lang].fallback; acts=['call','fb','order']; }
+      else { html=UI[lang].fallback; acts=['fb','call','order']; }
       if(acts.length) html+='<div class="mc-acts">'+acts.map(function(a){return act(a,lang);}).join('')+'</div>';
       dots.innerHTML=html; body.scrollTop=body.scrollHeight;
     },450);
